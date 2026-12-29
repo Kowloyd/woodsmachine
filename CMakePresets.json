@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "configurePresets": [
+    { "name": "base", "hidden": true, "binaryDir": "${sourceDir}/build/${presetName}" },
+    { "name": "windows-x64", "inherits": "base", "displayName": "Windows x64 (Visual Studio 2022)", "generator": "Visual Studio 17 2022", "architecture": "x64", "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" } },
+    { "name": "macos-universal", "inherits": "base", "displayName": "macOS Universal (Xcode)", "generator": "Xcode", "cacheVariables": { "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64", "CMAKE_OSX_DEPLOYMENT_TARGET": "11.0" }, "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" } },
+    { "name": "macos-arm64", "inherits": "macos-universal", "displayName": "macOS Apple Silicon (Xcode)", "cacheVariables": { "CMAKE_OSX_ARCHITECTURES": "arm64" } },
+    { "name": "macos-x64", "inherits": "macos-universal", "displayName": "macOS Intel (Xcode)", "cacheVariables": { "CMAKE_OSX_ARCHITECTURES": "x86_64" } },
+    { "name": "linux-x64", "inherits": "base", "displayName": "Linux x64 (Ninja)", "generator": "Ninja", "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }, "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" } },
+    { "name": "core-only", "inherits": "base", "displayName": "DSP core and tests, no JUCE", "cacheVariables": { "WWX_BUILD_PLUGIN": "OFF", "CMAKE_BUILD_TYPE": "Release" } }
+  ],
+  "buildPresets": [
+    { "name": "windows-x64", "configurePreset": "windows-x64", "configuration": "Release" },
+    { "name": "macos-universal", "configurePreset": "macos-universal", "configuration": "Release" },
+    { "name": "macos-arm64", "configurePreset": "macos-arm64", "configuration": "Release" },
+    { "name": "macos-x64", "configurePreset": "macos-x64", "configuration": "Release" },
+    { "name": "linux-x64", "configurePreset": "linux-x64" },
+    { "name": "core-only", "configurePreset": "core-only", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "windows-x64", "configurePreset": "windows-x64", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "macos-universal", "configurePreset": "macos-universal", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "linux-x64", "configurePreset": "linux-x64", "output": { "outputOnFailure": true } },
+    { "name": "core-only", "configurePreset": "core-only", "configuration": "Release", "output": { "outputOnFailure": true } }
+  ]
+}

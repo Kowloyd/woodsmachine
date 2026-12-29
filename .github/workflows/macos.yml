@@ -1,0 +1,26 @@
+name: macOS
+on:
+  workflow_dispatch: # started by hand only; add push / pull_request here to build automatically
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset macos-universal
+      - run: cmake --build --preset macos-universal --parallel
+      - run: ctest --preset macos-universal
+      - name: Verify both architectures
+        run: lipo -info "build/macos-universal/plugin/WoodwindsExperimental_artefacts/Release/VST3/Woodwinds Experimental.vst3/Contents/MacOS/Woodwinds Experimental"
+      - name: Validate the Audio Unit
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "build/macos-universal/plugin/WoodwindsExperimental_artefacts/Release/AU/Woodwinds Experimental.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aumu Wdx1 Wwxp
+      - name: Package (tar keeps bundle permissions and symlinks)
+        run: tar -czf WoodwindsExperimental-macOS.tar.gz -C build/macos-universal/plugin/WoodwindsExperimental_artefacts/Release VST3 AU Standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WoodwindsExperimental-macOS-Universal
+          if-no-files-found: error
+          path: WoodwindsExperimental-macOS.tar.gz
