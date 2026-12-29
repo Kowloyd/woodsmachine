@@ -5,7 +5,7 @@ namespace wwx
 {
 const std::vector<std::string>& presetCategories()
 {
-    static const std::vector<std::string> c { "Traditional", "Extended Techniques", "Cinematic", "Experimental", "Organic Textures", "Hybrid", "Rhythmic", "Abstract", "Soundscapes" };
+    static const std::vector<std::string> c { "Traditional", "Extended Techniques", "Cinematic", "Experimental", "Organic Textures", "Hybrid", "Rhythmic", "Abstract", "Soundscapes", "Metal & Industrial", "Voice & Speech", "Digital Decay" };
     return c;
 }
 
@@ -258,6 +258,42 @@ const std::vector<FactoryPreset>& factoryPresets()
           "qOn=1 qGenOn=1 qTrig=HeldKeys qDiv=1/4 qLen=12 qScale=DoubleHarmonic qRoot=E qGenDens=.55 qGenRand=.7 qGenEvo=.7 qGenVar=.6 qGenRep=.2 qGenLo=36 qGenHi=67 qGenSeed=3111 pInst=EnglishHorn pBreath=.55 pAttack=90 env1A=140 env1R=2600 engCOn=1 engCLevel=.6 sBlur=.6 mod:seqlane3>sFormant=.3/bi/smooth.8 mod:seqlane2>engALevel=.3/bi/smooth.6 revSize=.95 revDecay=10 revMix=.45 masterVol=-3.9" },
         { "Last Breath of the Sun", "Soundscapes",
           "pInst=TenorSax pBreath=.7 pArtic=BreathAttack pArtAmt=.8 engALevel=.4 env1A=600 env1R=5000 routing=Feedback engFb=.75 engCOn=1 engCLevel=.7 sPitch=-5 sStretch=.5 sFb=.5 engBOn=1 engBLevel=.35 aMode=WindTextures aAtk=1000 aRel=4000 sdlOn=1 sdlTime=1200 sdlMix=.35 revSize=1 revDecay=17 revMix=.46 masterVol=-6.0" },
+        { "Foundry Oboe", "Metal & Industrial",
+          "pInst=Oboe engALevel=.5 pBreath=.85 pArtic=Marcato pArtAmt=.8 pWild=.3 dstOn=1 dstType=HardClip dstDrive=.6 dstMix=.6 dstTone=.7 resOn=1 resFreq=87 resStruct=1 resDecay=3.5 resBright=.85 resMix=.6 fxSlot1=Distortion fxSlot2=Resonator fxSlot3=Filter fxSlot4=Saturation fxSlot5=Wavefolder fxSlot6=GranularDelay fxSlot7=SpectralDelay fxSlot8=Reverb revSize=.8 revDecay=4 revMix=.25 masterVol=4.8" },
+        { "Steel Plate Clarinet", "Metal & Industrial",
+          "pInst=BassClarinet engALevel=0 pBreath=.75 engCOn=1 engCLevel=.7 sInharm=.85 sPartials=.35 sWarp=.2 engDOn=1 engDLevel=.7 routing=Hybrid g1On=0 g2On=0 g5On=1 g5Shape=1 g5Color=.95 g5Level=1 eReson=1 env1R=2200 revSize=.7 revDecay=3.2 revMix=.24 masterVol=-6.9" },
+        { "Hydraulic Press", "Metal & Industrial",
+          "engAOn=0 engBOn=1 engBLevel=.6 aMode=ExperimentalWind aReed=.8 aInstab=.7 aTurb=.9 transpose=-24 engDOn=1 engDLevel=.65 g1On=0 g2On=1 g2Shape=.15 g2Color=.9 g7On=1 g7Shape=.6 g7Color=.05 g7Level=.7 mod:lfo1>voiceLevel=-.9/s lfo1Rate=1.4 lfo1Wave=ReverseSaw satOn=1 satDrive=.7 satBias=.8 fldOn=1 fldAmt=.4 fldMix=.5 revSize=.55 revDecay=2 revMix=.2 masterVol=-16.4" },
+        { "Turbine Contrabassoon", "Metal & Industrial",
+          "pInst=Contrabassoon pBreath=.9 pArtic=FlutterTongue pFlutRate=34 pArtAmt=.7 xAD=.6 engDOn=1 engDLevel=.5 g1On=0 g2On=0 g8On=1 g8Pitch=12 g8Shape=.35 g8Color=.9 g8Mod=.3 eFb=.95 mod:lfo3>pFlutRate=.5/bi lfo3Rate=.12 fltOn=1 fltType=BandPass fltCut=900 fltRes=.35 fltDrive=.6 fltMix=.6 mod:lfo3>fltCut=.35/bi revDecay=5 revMix=.3 masterVol=-1.1" },
+        { "Anvil Sequence", "Metal & Industrial",
+          "engAOn=0 engDOn=1 engDLevel=.8 g1On=0 g2On=0 g5On=1 g5Shape=.85 g5Color=1 g5Level=1 eReson=.8 mLevel=.35 mSpread=1 mCount=8 env1A=.5 env1D=420 env1S=0 env1R=380 qOn=1 qDiv=1/16 qLen=14 seq:0,-,0,12,-,-5,0,-,7,-,0,-12,-,3 vel:1,.5,.8,.6,.9 rat:1,1,1,2,1,1,3 dstOn=1 dstType=Fuzz dstDrive=.4 dstMix=.35 resOn=1 resFreq=143 resStruct=.95 resDecay=.9 resMix=.4 revSize=.4 revDecay=1.3 revMix=.2 masterVol=0.8" },
+        { "Rust Cathedral", "Metal & Industrial",
+          "pInst=BaritoneSax engALevel=.35 pBreath=.7 pWild=.6 pMpVent=.8 env1A=600 env1R=3500 engCOn=1 engCLevel=.7 sInharm=.6 sBlur=.45 sPitch=-12 sFb=.6 resOn=1 resFreq=61 resStruct=.8 resDecay=8 resMix=.45 revSize=1 revDecay=13 revDamp=.35 revMix=.45 masterVol=6.0" },
+        { "Speaking Clarinet", "Voice & Speech",
+          "pInst=BbClarinet pBreath=.7 pVibDepth=0 fltOn=1 fltType=Vowel fltCut=500 fltRes=.6 fltMix=.95 mod:sh1>fltCut=.45/bi/smooth.25 sh1Rate=5.5 mod:rnd2>voicePitch=.03/bi rnd2Rate=3 rnd2Smooth=.7 mod:lfo2>voiceLevel=-.75 lfo2Wave=SmoothRandom lfo2Rate=6 revSize=.35 revDecay=1.1 revMix=.16 masterVol=2.6" },
+        { "Lost Choir", "Voice & Speech",
+          "engAOn=0 engDOn=1 engDLevel=.7 g1On=0 g2On=0 g4On=1 g4Shape=.45 g4Color=.5 g4Level=1 eReson=.75 voiceMode=Unison unison=6 uniDetune=32 uniSpread=1 mod:lfo3>g4Shape=.3/bi lfo3Rate=.13 mod:lfo1>voicePitch=.004/bi lfo1Rate=5.2 lfo1Delay=.6 lfo1Fade=.8 env1A=500 env1R=1800 revSize=.95 revDecay=8 revMix=.42 masterVol=-10.8" },
+        { "Robot Announcer", "Voice & Speech",
+          "engAOn=0 engDOn=1 engDLevel=.75 g1On=0 g2On=0 g4On=1 g4Shape=.5 g4Color=.42 g4Level=1 eReson=.35 transpose=-12 mod:seqlane1>g4Shape=.5/bi/smooth0 mod:seqlane2>g4Color=.3/bi/smooth0 qOn=1 qDiv=1/8 qLen=12 seq:0,0,2,0,-,0,0,-3,0,5,0,- gate:.85,.5,.7 lane1:-1,.8,-.2,.5,-.7,1 lane2:.6,-.5,0,.9,-.8 qLane1=6 qLane2=5 engCOn=1 engCLevel=.4 sHarm=1 sInD=1 sFft=512 dstOn=1 dstType=BitCrush dstDrive=.28 dstMix=.35 revMix=.08 masterVol=-3.1" },
+        { "Throat Singer", "Voice & Speech",
+          "pInst=Contrabassoon engALevel=.4 pArtic=Growl pArtAmt=.6 pBreath=.8 pVibDepth=0 engDOn=1 engDLevel=.5 g1On=0 g2On=0 g4On=1 g4Shape=.2 g4Color=.25 g4Level=.9 transpose=-12 fltOn=1 fltType=BandPass fltCut=1400 fltRes=.8 fltMix=.45 mod:lfo3>fltCut=.2/bi/step lfo3Rate=.35 lfo3Wave=Triangle mod:modwheel>fltCut=.3 revSize=.6 revDecay=3 revMix=.24 masterVol=4.9" },
+        { "Crowd in a Tube", "Voice & Speech",
+          "engAOn=0 engBOn=1 engBLevel=.35 aMode=ClarinetBreath aReed=.6 aInstab=.8 engDOn=1 engDLevel=.7 g1On=0 g2On=0 g4On=1 g4Level=.9 g6On=1 g6Shape=.8 g6Level=.5 eGrDens=18 eGrSize=140 mod:sh1>g4Shape=.9/bi sh1Rate=7 mod:rnd1>g4Pitch=.06/bi rnd1Rate=4 rnd1Smooth=.5 mod:rnd2>g4Level=.6/bi rnd2Rate=8 gdlOn=1 gdlTime=95 gdlSize=70 gdlSpread=1 gdlDens=.8 gdlFb=.6 gdlMix=.5 revSize=.5 revDecay=1.8 revMix=.25 masterVol=-5.0" },
+        { "Whispered Language", "Voice & Speech",
+          "engAOn=0 engBOn=1 engBLevel=.8 aMode=FluteAir aJetAmt=0 aColor=.4 aBand=.9 aReson=.15 aTurb=.3 aMod=0 aKey=.1 aAtk=5 aRel=60 fltOn=1 fltType=Vowel fltCut=560 fltRes=.75 fltMix=1 mod:sh1>fltCut=.4/bi/smooth.2 sh1Rate=8 mod:lfo2>voiceLevel=-.95/smooth.05 lfo2Wave=Random lfo2Rate=9 mod:sh2>aColor=.6/bi sh2Rate=11 sdlOn=1 sdlTime=240 sdlScat=.5 sdlMix=.2 revDecay=1.6 revMix=.2 masterVol=6.0" },
+        { "Corrupted Flute File", "Digital Decay",
+          "pInst=ConcertFlute pBreath=.7 dstOn=1 dstType=BitCrush dstDrive=.6 dstMix=.9 dstTone=.9 mod:sh1>dstDrive=.45/bi/smooth0 sh1Rate=11 engCOn=1 engCLevel=.6 sFft=512 mod:sh2>sPos=.9/smooth0 sh2Rate=7 mod:sh2>sFreeze=.8/step/smooth0 revOn=0 masterVol=-8.2" },
+        { "Buffer Underrun", "Digital Decay",
+          "pInst=AltoSax engALevel=.45 pBreath=.72 mod:lfo1>voiceLevel=-1/smooth0 lfo1Wave=Pulse lfo1Pulse=.3 lfo1Rate=13 mod:rnd2>lfo1Rate=.4/bi rnd2Rate=2 rnd2Smooth=0 engCOn=1 engCLevel=.7 sStretch=.95 sFft=512 gdlOn=1 gdlTime=45 gdlSize=18 gdlSpread=0 gdlFb=.85 gdlDens=.2 gdlMix=.5 revOn=0 masterVol=-5.2" },
+        { "Low Bitrate Reed", "Digital Decay",
+          "pInst=Oboe engALevel=0 pBreath=.65 pVibDepth=.3 engCOn=1 engCLevel=.95 sFft=512 sPartials=.72 sGate=.85 sHarm=.4 dstOn=1 dstType=BitCrush dstDrive=.35 dstMix=.6 mod:rnd1>sPartials=.25/bi/smooth0 rnd1Rate=14 rnd1Smooth=0 revDecay=.7 revMix=.08 masterVol=-4.0" },
+        { "Datamosh Bassoon", "Digital Decay",
+          "pInst=Bassoon engALevel=.15 pBreath=.75 engCOn=1 engCLevel=.9 sFb=.88 sWarp=.35 sBlur=.3 sStretch=.6 sFft=2048 mod:sh1>sPitch=.35/bi/step/smooth0 sh1Rate=2.5 mod:sh2>sWarp=.4/bi/smooth0 sh2Rate=4 dstOn=1 dstType=BitCrush dstDrive=.3 dstMix=.4 env1R=900 revMix=.1 masterVol=-0.9" },
+        { "Glitch Grid", "Digital Decay",
+          "pInst=BbClarinet pBreath=.75 pArtic=Staccato pArtAmt=.5 qOn=1 qDiv=1/32 qLen=32 seq:0,0,0,-,12,12,-,24,0,-,0,7,7,7,-,-12,0,-,19,0,0,-,-,5 rat:1,2,1,4,1,1,8,1,3 gate:.4,.9,.2 prob:1,.7,.9,.6 lock:-,dstDrive@.95,-,-,sPitch@.9,-,gdlPitch@1,-,-,dstDrive@.1,-,sWarp@.95,-,fltCut@.35 engCOn=1 engCLevel=.6 sFft=512 dstOn=1 dstType=BitCrush dstDrive=.5 dstMix=.7 fltOn=1 fltType=LowPass24 fltCut=9000 fltRes=.5 gdlOn=1 gdlTime=60 gdlSize=22 gdlMix=.3 env1R=30 revOn=0 masterVol=-2.1" },
+        { "Dead Codec Lullaby", "Digital Decay",
+          "pInst=AltoFlute engALevel=.2 pBreath=.55 env1A=250 env1R=2600 engCOn=1 engCLevel=.85 sFft=4096 sGate=.7 sStretch=.8 sSmear=.2 sInharm=.25 mod:rnd1>sGate=.3/bi rnd1Rate=1.5 dstOn=1 dstType=BitCrush dstDrive=.72 dstMix=.45 dstTone=.4 sdlOn=1 sdlTime=520 sdlScat=.9 sdlFb=.65 sdlMix=.4 revSize=.7 revDecay=5 revMix=.3 masterVol=0.1" },
     };
     return p;
 }

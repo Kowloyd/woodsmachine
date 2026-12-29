@@ -26,7 +26,7 @@ Sound examples are in `media/`; a prebuilt Linux VST3 (Ubuntu 24.04 or newer) is
 - **B Air**: breath, turbulence, jet, reed-instability, wind and grain generators, 8 modes.
 - **C Spectral**: per-voice STFT with freeze, stretch, pitch, formant, warp, partial processing, feedback and instrument morphing.
 - **D Experimental**: 8 generators plus an 8-partial multiphonic generator.
-- 16 voices, MPE, 5 engine routings, 32-slot modulation matrix, 4 LFOs, 4 envelopes, 32-step sequencer with Generative Wind, 8 effects, 123 factory presets.
+- 16 voices, MPE, 5 engine routings, 32-slot modulation matrix, 4 LFOs, 4 envelopes, 32-step sequencer with Generative Wind, 8 effects, 141 factory presets.
 
 ## Status
 

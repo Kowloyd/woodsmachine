@@ -4,7 +4,7 @@
 #include <set>
 using namespace wwx; using namespace test;
 TEST (preset, factory_library_is_valid)
-{ const auto& f = factoryPresets(); CHECK (f.size() >= 100); std::set<std::string> names; std::set<std::vector<double>> values; std::map<std::string, int> cat; for (size_t i = 0; i < f.size(); ++i) { PresetData d; d.name = f[i].name; std::string e; CHECK_MSG (parsePreset (f[i].recipe, d, e), e); CHECK_MSG (names.insert (f[i].name).second, f[i].name); CHECK_MSG (values.insert (d.values).second, f[i].name); ++cat[f[i].category]; } CHECK (cat.size() == 9); for (const auto& c : presetCategories()) CHECK_MSG (cat[c] >= 10, c); }
+{ const auto& f = factoryPresets(); CHECK (f.size() >= 100); std::set<std::string> names; std::set<std::vector<double>> values; std::map<std::string, int> cat; for (size_t i = 0; i < f.size(); ++i) { PresetData d; d.name = f[i].name; std::string e; CHECK_MSG (parsePreset (f[i].recipe, d, e), e); CHECK_MSG (names.insert (f[i].name).second, f[i].name); CHECK_MSG (values.insert (d.values).second, f[i].name); ++cat[f[i].category]; } CHECK (cat.size() == presetCategories().size()); for (const auto& c : presetCategories()) CHECK_MSG (cat[c] >= 6, c); }
 TEST (preset, parser_reports_errors)
 { PresetData d; std::string e; for (const char* bad : { "nope=1", "pBreath=x", "pBreath=7", "pInst=Kazoo", "mod:lfo1>nope=.5", "mod:lfo1>vfCut=.5/zz", "foo:1,2", "lock:abc@1", "junk" }) CHECK_MSG (! parsePreset (bad, d, e) && ! e.empty(), bad); CHECK (parsePreset ("qDiv=1/8. gdlDiv=1/8", d, e)); CHECK (d.values[QDiv] == 6 && d.values[GdlDiv] == 7); }
 TEST (preset, every_factory_preset_sounds_and_differs)

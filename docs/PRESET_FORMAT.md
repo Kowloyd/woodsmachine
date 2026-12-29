@@ -25,7 +25,7 @@ Values are in natural units (Hz, ms, dB). Choices are stored by name, and modula
 
 ## Factory presets
 
-123 recipes in `presets/FactoryPresets.cpp`, written in a compact notation (`PresetText.h`):
+141 recipes in `presets/FactoryPresets.cpp`, written in a compact notation (`PresetText.h`):
 
 `pInst=Oboe pBreath=.8 mod:lfo1>vfCut=.4/bi/smooth.2 seq:0,3,-,7 lane1:-1,1 lock:vfCut@.9,-`
 

@@ -10,7 +10,7 @@
 | MIDI and voices | Offsets, overlapping notes, sustain, stealing, mono, unison, glide, MPE, MIDI clock, panic |
 | Whole synth | All engine combinations in all routings; 44.1 to 192 kHz; exact latency alignment; separate outputs |
 | Stress | 16 voices with everything on at 48 and 192 kHz; no allocation in the callback; random automation; a 145 s session |
-| Presets | All 123 parse, sound, stay below full scale and differ audibly in spectrum from each other |
+| Presets | All 141 parse, sound, stay below full scale and differ audibly in spectrum from each other |
 | Plugin | Buses, mono, double precision, oversized blocks, session round trip, damaged and old files, preset management, MIDI Learn, all pages |
 
 Regression tests are marked in the source, for example duplicate destination names that sent a modulation to the wrong parameter after reload.
