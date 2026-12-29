@@ -33,9 +33,10 @@ Sound examples are in `media/`; a prebuilt Linux VST3 (Ubuntu 24.04 or newer) is
 | Item | State |
 |---|---|
 | Linux x64 VST3 and Standalone | Built with GCC 13; Steinberg validator 47 of 47 |
-| DSP core and presets | 58 tests pass with GCC 13 and Clang; address and undefined-behaviour sanitizers clean (stress group run in part) |
+| DSP core and presets | 60 tests pass with GCC 13 and Clang; address and undefined-behaviour sanitizers clean (stress group run in part) |
 | Plugin and editor | In-process tests pass; every one of the 643 parameters has a working control |
-| Windows x64, macOS (VST3, AU, Standalone) | **Configured, not yet compiled.** Run the GitHub workflows to verify |
+| Windows x64 VST3 and Standalone | Built with Visual Studio 2022 on GitHub Actions; all test groups pass |
+| macOS (VST3, AU, Standalone) | **Configured, not yet compiled.** Run the macOS workflow to verify |
 | Use inside a DAW | **Not yet tested** |
 
 Known limits are listed in [TESTING.md](docs/TESTING.md#known-limits).

@@ -60,19 +60,16 @@ void PresetManager::morph (double t)
     { const auto& a = morphs[0].extra; const auto& b = morphs[1].extra; for (size_t l = 0; l < 4; ++l) { for (size_t s = 0; s < 32; ++s) d.extra.pattern.steps[s].lane[l] = float (lerp (a.pattern.steps[s].lane[l], b.pattern.steps[s].lane[l], t)); for (size_t s = 0; s < size_t (kCurvePoints); ++s) d.extra.curves[l][s] = float (lerp (a.curves[l][s], b.curves[l][s], t)); } }
     processor.apply (d); name = morphNames[0] + " > " + morphNames[1]; loaded = d.values; sendChangeMessage();
 }
-void PresetManager::randomise (double amount, juce::int64 seed)
+void PresetManager::randomise (RandomScope scope, juce::int64 seed)
 {
-    juce::Random r (seed); const auto& table = ParamTable::get(); auto d = processor.snapshot();
-    auto safe = [] (const std::string& id) { static const juce::StringArray fixed { "masterVol", "tune", "transpose", "polyphony", "pbRange", "mpeOn", "mpeRange", "tuning", "quality", "osPhys", "osFx", "keySwitch", "voicePitch", "voiceLevel", "voicePan", "steal", "sLatComp", "sFft", "sOver", "ccA", "ccB", "qBpm", "qClock", "qTrig", "revFreeze", "sFreeze", "fxFb", "engFb", "velSens", "glideTime", "glideMode", "voiceMode", "unison" }; return ! fixed.contains (String (id)); };
-    for (int i = 0; i < kMat0; ++i)
-    {
-        const auto& t = table[i]; if (! safe (t.id)) continue; double& v = d.values[size_t (i)];
-        if (t.kind == ParamKind::Linear || t.kind == ParamKind::Log) v = t.fromNorm (clamp (t.toNorm (v) + amount * 0.5 * (r.nextDouble() + r.nextDouble() - 1.0), 0.0, 1.0));
-        else if (r.nextDouble() < amount * 0.35) v = t.min + std::floor (r.nextDouble() * (t.max - t.min + 1));
-    }
-    for (int on : { int (GdlOn), int (SdlOn), int (DstOn), int (FldOn) }) if (r.nextDouble() < 0.5) d.values[size_t (on)] = 0;
-    if (d.values[EngAOn] + d.values[EngBOn] + d.values[EngDOn] < 0.5) d.values[EngAOn] = 1; if (d.values[EngAOn] > 0.5) d.values[EngALevel] = std::max (d.values[EngALevel], 0.4);
-    d.values[size_t (env (0, eA))] = std::min (d.values[size_t (env (0, eA))], 1500.0); d.values[size_t (env (0, eS))] = std::max (d.values[size_t (env (0, eS))], 0.3);
-    for (auto& s : d.extra.pattern.steps) if (r.nextDouble() < amount) { s.note = int (r.nextDouble() * 25) - 12; s.on = r.nextDouble() < 0.75; for (auto& l : s.lane) l = float (r.nextDouble() * 2 - 1); }
-    processor.apply (d); name = "Random " + String (seed & 0xffff); category = "Experimental"; loaded = d.values; sendChangeMessage();
+    if (history.size() >= 30) history.erase (history.begin());
+    history.push_back ({ processor.snapshot(), name, category, loaded });
+    const auto d = randomized (history.back().data, scope, randomAmount, std::uint32_t (seed ^ (seed >> 32)));
+    processor.apply (d);
+    if (scope == RandomScope::Musical || scope == RandomScope::Everything) { name = "Random " + String::toHexString (int (seed & 0xffff)).paddedLeft ('0', 4).toUpperCase(); category = "Experimental"; loaded = d.values; }
+    sendChangeMessage();
+}
+void PresetManager::undoRandom()
+{
+    if (history.empty()) return; const auto p = std::move (history.back()); history.pop_back(); processor.apply (p.data); name = p.name; category = p.category; loaded = p.loaded; sendChangeMessage();
 }

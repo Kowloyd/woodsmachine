@@ -10,4 +10,9 @@
 
 The GUI never touches DSP objects. Parameters travel as atomics, patterns and curves through `RtExchange`, and page and scale are stored apart from the sound.
 
+## Randomize
+
+*Randomize* varies the sound within musical limits. *Random All* changes everything, including modulation, tuning and voice mode; only technical settings (MIDI, MPE, quality, latency, clock) stay. The header button randomizes just the open page. *Amount* sets how far values move. *Undo* steps back through the last 30 results.
+Each result is rendered silently first (`presets/Randomizer.cpp`): silent ones are redrawn and the master volume is trimmed.
+
 Gestures: right-click for MIDI Learn, reset and modulation; double-click for the default; labels show the value while a knob is touched; click the star to mark a favorite.

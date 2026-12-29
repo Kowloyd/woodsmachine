@@ -17,11 +17,11 @@ Regression tests are marked in the source, for example duplicate destination nam
 
 ## Last run
 
-Linux x64: 58 of 58 with GCC 13 and with Clang; plugin tests pass; Steinberg VST3 validator 47 of 47; sanitizers clean for `dsp`, `synth`, `preset` and two stress tests.
+Windows x64 (Visual Studio 2022, GitHub Actions): all five groups pass. Linux x64: 60 of 60 with GCC 13, 58 before the randomizer with Clang; plugin tests pass; Steinberg VST3 validator 47 of 47; sanitizers clean for `dsp`, `synth`, `preset` and two stress tests.
 
 ## Known limits
 
-- Windows and macOS builds, AU validation and real DAWs have not been tried yet.
+- macOS builds, AU validation and real DAWs have not been tried yet.
 - Realism has been measured (pitch, spectrum, level), not judged by a listener. Expect to refine tone and presets by ear.
 - 16 voices with every generator and effect at 96 kHz or more exceed one core of the test machine.
 - Generators in engine D have their own level and pan but share the engine's output bus.

@@ -12,7 +12,7 @@ private:
     /// Fixed 1200 x 820 canvas; the editor scales it as a whole.
     struct Canvas : juce::Component { explicit Canvas (WoodwindsEditor& e) : ed (e) {} void paint (juce::Graphics&) override; WoodwindsEditor& ed; };
     void changeListenerCallback (juce::ChangeBroadcaster*) override; void timerCallback() override; void updateName();
-    WoodwindsProcessor& proc; Style style; Canvas canvas { *this }; juce::OwnedArray<juce::TextButton> tabs; std::array<std::unique_ptr<juce::Component>, kPages> pages; juce::TextButton prev { "<" }, next { ">" }, name; Meter meter; Knob volume; juce::TooltipWindow tips { this, 700 }; int voices = -1; juce::ComponentBoundsConstrainer limits;
+    WoodwindsProcessor& proc; Style style; Canvas canvas { *this }; juce::OwnedArray<juce::TextButton> tabs; std::array<std::unique_ptr<juce::Component>, kPages> pages; juce::TextButton prev { "<" }, next { ">" }, name, randomPage, undo { "Undo" }; Meter meter; Knob volume; juce::TooltipWindow tips { this, 700 }; int voices = -1; juce::ComponentBoundsConstrainer limits;
 };
 /// Page factory (Pages.cpp). Pages are built on first use.
 std::unique_ptr<juce::Component> createPage (int index, WoodwindsProcessor&, WoodwindsEditor&);

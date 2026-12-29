@@ -41,7 +41,7 @@ else()
 endif()
 
 # ---- Presets: plain data + parser, independent of JUCE so the tests can render every factory preset
-add_library(wwx_presets STATIC presets/FactoryPresets.cpp presets/FactoryPresets.h presets/PresetText.cpp presets/PresetText.h)
+add_library(wwx_presets STATIC presets/FactoryPresets.cpp presets/FactoryPresets.h presets/PresetText.cpp presets/PresetText.h presets/Randomizer.cpp presets/Randomizer.h)
 target_include_directories(wwx_presets PUBLIC presets)
 target_link_libraries(wwx_presets PUBLIC wwx_core)
 

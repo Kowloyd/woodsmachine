@@ -1,4 +1,5 @@
 #include "FactoryPresets.h"
+#include "Randomizer.h"
 #include "Test.h"
 #include <map>
 #include <set>
@@ -21,4 +22,21 @@ TEST (preset, every_factory_preset_sounds_and_differs)
         prints.push_back (print);
         r.off (60); r.off (67); r.transport.playing = false; r.run (.2); r.synth.setParam (EngFb, 0);
     }
+}
+
+TEST (preset, random_scopes_change_only_their_section)
+{
+    const auto base = loadFactoryPreset (4); const auto& t = ParamTable::get();
+    for (int s = int (RandomScope::Physical); s <= int (RandomScope::Effects); ++s)
+    {
+        const auto scope = RandomScope (s); const auto a = randomized (base, scope, 1, 5), b = randomized (base, scope, 1, 5), c = randomized (base, scope, 1, 6); CHECK (a.values == b.values); CHECK (a.values != c.values); int moved = 0, allowed = 0;
+        for (int i = 0; i < kNumParams; ++i) { const bool changed = std::abs (a.values[size_t (i)] - base.values[size_t (i)]) > 1e-9, may = randomizes (scope, i); if (may && t[i].kind == ParamKind::Linear) { ++allowed; moved += changed; } if (changed && ! may) CHECK_MSG (i == MasterVol || i == EngAOn || i == EngBOn || i == EngCOn || i == EngDOn || (scope == RandomScope::Modulation && i >= kMat0), t[i].id); }
+        if (scope != RandomScope::Modulation) CHECK_MSG (moved > allowed * .95, std::to_string (s) + ": " + std::to_string (moved) + "/" + std::to_string (allowed));
+    }
+}
+TEST (preset, random_all_is_audible_safe_and_complete)
+{
+    const auto base = loadFactoryPreset (4); const auto& t = ParamTable::get(); int silent = 0; std::vector<int> touched (size_t (kMat0), 0); const int runs = 60;
+    for (int k = 0; k < runs; ++k) { const auto d = randomized (base, RandomScope::Everything, k % 2 ? 1 : .5, std::uint32_t (k)); const auto a = audition (d); CHECK (a.finite); CHECK_MSG (a.peak < .97, std::to_string (k) + " peak " + std::to_string (a.peak)); silent += a.loudness < .012; CHECK (d.values[MpeOn] == base.values[MpeOn]); for (int i = 0; i < kMat0; ++i) touched[size_t (i)] += std::abs (d.values[size_t (i)] - base.values[size_t (i)]) > 1e-9; }
+    CHECK_MSG (silent == 0, std::to_string (silent) + " silent"); for (int i = 0; i < kMat0; ++i) if (randomizes (RandomScope::Everything, i)) CHECK_MSG (touched[size_t (i)] > runs / 5, t[i].id);
 }
