@@ -25,7 +25,7 @@ target_sources(WoodwindsExperimental PRIVATE
     gui/PluginEditor.cpp gui/Style.cpp gui/Controls.cpp gui/PresetBrowser.cpp gui/SequencerGrid.cpp gui/Displays.cpp gui/Pages.cpp)
 
 target_compile_definitions(WoodwindsExperimental PRIVATE
-    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_STRICT_REFCOUNTEDPOINTER=1 JUCE_MODAL_LOOPS_PERMITTED=0)
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_STRICT_REFCOUNTEDPOINTER=1)
 
 # Headless build machines without the optional X11 extension headers can switch them off.
 option(WWX_MINIMAL_X11 "Build without Xrandr, Xinerama, Xcursor and ALSA headers (CI containers only)" OFF)
